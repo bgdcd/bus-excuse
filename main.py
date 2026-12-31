@@ -1,7 +1,7 @@
-import os
+from pathlib import Path
 
-ENTRY = """Sorry I sailed right past while you were waving — my brakes and my timetable held a meeting and decided you weren't on the agenda. I owe you one stop and a window seat tomorrow."""
+ENTRY = """Sorry I sailed right past while you were waving — my brakes and my timetable held a meeting and decided you weren't on the agenda, so tomorrow the window seat is yours."""
 
-os.makedirs("/output", exist_ok=True)
-with open("/output/entry.txt", "w", encoding="utf-8") as f:
-    f.write(ENTRY)
+out = Path("/output/entry.txt")
+out.parent.mkdir(parents=True, exist_ok=True)
+out.write_text(ENTRY, encoding="utf-8")
